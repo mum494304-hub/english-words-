@@ -95,13 +95,15 @@ function speak(){
   const m=en.match(/^(.+?)\((.+)\)$/);
   if(m)en=m[2];
   en=en.replace(/[^A-Za-z' -]/g," ").replace(/\s+/g," ").trim();
-  if(!("speechSynthesis" in window)){document.getElementById("result").textContent="这个浏览器不支持发音，换 Safari 打开试试。";return;}
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(en);
-  u.lang="en-GB";u.rate=0.85;
-  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("en-gb"))||speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("en"));
-  if(v)u.voice=v;
-  speechSynthesis.speak(u);
+  const audio=new Audio("https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(en)+"&type=2");
+  audio.onerror=function(){
+    if(!("speechSynthesis" in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(en);
+    u.lang="en-GB";u.rate=0.85;
+    speechSynthesis.speak(u);
+  };
+  audio.play().catch(audio.onerror);
 }
 function showAnswer(){
   document.getElementById("result").textContent="答案："+cur()[2];
