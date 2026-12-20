@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木木的英语错词练习</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 40px 20px; background: #fff8ee; color: #333; }
+  h1 { font-size: 24px; }
+  #chinese { font-size: 36px; margin: 30px 0 10px; }
+  #hint { color: #888; min-height: 20px; }
+  input { font-size: 20px; padding: 10px; width: 80%; max-width: 320px; border: 2px solid #f0b35e; border-radius: 10px; text-align: center; }
+  button { font-size: 18px; padding: 10px 28px; margin: 16px 6px; border: none; border-radius: 10px; background: #f0b35e; color: #fff; }
+  #result { font-size: 20px; min-height: 28px; }
+  #score { color: #888; }
+</style>
+</head>
+<body>
+<h1>⭐ 木木的英语错词练习</h1>
+<div id="chinese"></div>
+<div id="hint"></div>
+<input id="answer" placeholder="输入英文单词" autocomplete="off">
+<br>
+<button onclick="check()">检查</button>
+<button onclick="next()">下一个</button>
+<div id="result"></div>
+<div id="score"></div>
+<script>
+const words = [
+  { cn: "证书", en: "certificate", tip: "get a certificate 拿到证书" },
+  { cn: "参加", en: "participate", tip: "participate in 参加" },
+  { cn: "最喜欢的", en: "favourite", tip: "my favourite subject 我最喜欢的科目" },
+  { cn: "组织", en: "organise", tip: "organise an activity 组织活动" },
+  { cn: "音乐会", en: "concert", tip: "come to the concert 来听音乐会" },
+  { cn: "机器", en: "machine", tip: "this kind of machine 这种机器" },
+  { cn: "承诺", en: "promise", tip: "promise to do 承诺做某事" },
+  { cn: "空闲的", en: "free", tip: "when I am free 当我有空时" }
+];
+let i = 0, right = 0;
+function show() {
+  document.getElementById("chinese").textContent = words[i].cn;
+  document.getElementById("hint").textContent = "提示：首字母 " + words[i].en[0] + "，共 " + words[i].en.length + " 个字母";
+  document.getElementById("answer").value = "";
+  document.getElementById("result").textContent = "";
+  document.getElementById("score").textContent = "第 " + (i + 1) + " / " + words.length + " 个 · 已答对 " + right + " 个";
+}
+function check() {
+  const a = document.getElementById("answer").value.trim().toLowerCase();
+  if (a === words[i].en) {
+    right++;
+    document.getElementById("result").textContent = "✅ 对了！" + words[i].tip;
+  } else {
+    document.getElementById("result").textContent = "❌ 正确拼写：" + words[i].en + "（" + words[i].tip + "）";
+  }
+  document.getElementById("score").textContent = "第 " + (i + 1) + " / " + words.length + " 个 · 已答对 " + right + " 个";
+}
+function next() {
+  i = (i + 1) % words.length;
+  show();
+}
+show();
+</script>
+</body>
+</html>
